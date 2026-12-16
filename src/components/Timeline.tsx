@@ -10,6 +10,7 @@ interface TimelineEvent {
 }
 
 const events: TimelineEvent[] = [
+  { year: "2026–April 2027", type: "work", title: "LIA på Hemnet", description: "Praktik i 6 månader via Chas Academy" },
   { year: "2025–2027", type: "education", title: "Fullstack open source", description: "Chas Academy" },
   { year: "Hösten 2024", type: "education", title: "Programmering 1", description: "Komvux" },
   { year: "2022–Nu", type: "work", title: "Hemköp Vega" },
