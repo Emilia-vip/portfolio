@@ -1,11 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+@theme {
+  --font-sans: "Inter", system-ui, Helvetica, Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-ink: #1a1216;
+  --color-ink-2: #22181d;
+  --color-ink-3: #2d2026;
+  --color-cream: #fdf0f2;
+  --color-muted: #b9a2aa;
+  --color-pink: #f4a9c0;
+  --color-pink-dark: #c86b8b;
+  --color-rose: #ffb5a7;
+  --color-mauve: #d4a5e0;
+  --color-sage: #b8c4a7;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-pink);
+  color: var(--color-ink);
 }
 
 @layer utilities {
-  /* --- DIN BEFINTLIGA BLOB --- */
   @keyframes blob {
     0%, 100% {
       border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
@@ -22,17 +50,15 @@
     animation: blob 7s infinite alternate ease-in-out;
   }
 
-  /* --- NYTT: SHINE EFFEKT FÖR KORTEN --- */
-  @keyframes shine {
-    from { left: -100%; }
-    to { left: 100%; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
-  .animate-shine {
-    animation: shine 1.5s infinite;
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
   }
 
-  /* --- NYTT: CURSOR BLINK FÖR NAVBAREN --- */
   @keyframes cursor-blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
@@ -41,26 +67,22 @@
   .animate-cursor {
     animation: cursor-blink 1.2s step-end infinite;
   }
+
+  /* Subtle film grain over the whole page */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }
 
-.timeline-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #c8b48f transparent;
-}
-
-.timeline-scroll::-webkit-scrollbar {
-  height: 10px;
-}
-
-.timeline-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.timeline-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #d8c8ad, #b99e72);
-  border-radius: 9999px;
-}
-
-.timeline-scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(90deg, #cdb996, #a98d61);
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-blob {
+    animation: none;
+  }
 }
