@@ -1,114 +1,107 @@
-import { useRef, useState } from "react"
-import emailjs from "@emailjs/browser"
-import confetti from "canvas-confetti"
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+const EMAIL = "emiliaviperstrand@gmail.com";
+const PHONE = "070634787";
 
 function Contact() {
-  const formRef = useRef<HTMLFormElement>(null)
-  const [sentBy, setSentBy] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false);
 
-  const sendEmail = (e: React.FormEvent) => {
-    e.preventDefault()
-
-    if (!formRef.current) return
-
-    const formEl = formRef.current
-    const formData = new FormData(formEl)
-    const senderName = (formData.get("from_name") || "").toString()
-
-    emailjs
-      .sendForm(
-        "Emilia",
-        "template_dgxqpis",
-        formRef.current,
-        "O966CG-1rm-LUfsJ4"
-      )
-      .then(
-        () => {
-         
-          confetti({
-            particleCount: 150,
-            spread: 70,
-            origin: { y: 0.6 },
-            colors: ['#9c8b6a', '#d2be96', '#ffffff'] 
-          });
-          formEl.reset()
-          setSentBy(senderName || null)
-          setTimeout(() => setSentBy(null), 5000)
-
-        },
-        (error) => {
-          console.error(error)
-          alert("Oppsss.. something is wrong")
-        }
-      )
-  }
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-[#f9f9f9]">
-      <div className="max-w-xl mx-auto px-4 sm:px-6">
-        <h2 className="text-2xl sm:text-4xl font-bold mb-3 md:mb-4 text-center text-[#3f3a32]">
-          Contact <span className="text-[#9c8b6a]">Me</span>
-        </h2>
-        <p className="text-center text-sm sm:text-base text-[#5f584f] mb-8 md:mb-12">
-          Have a question or want to work together? Send me a message!
-        </p>
+    <section id="contact" className="relative py-24 md:py-40 overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(244,169,192,0.14),transparent_60%)]" />
+      </div>
 
-        {sentBy && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mb-6 px-4 py-3 rounded-lg bg-brown-50 text-brown-800 text-center"
-          >
-            Message sent — from {sentBy}
-          </div>
-        )}
-
-        <form
-          ref={formRef}
-          onSubmit={sendEmail}
-          className="space-y-4 md:space-y-6"
+      <div className="relative max-w-[1100px] mx-auto px-5 sm:px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
-          <input
-            type="text"
-            name="from_name"
-            placeholder="Your name"
-            required
-            className="w-full p-3.5 md:p-4 rounded-xl border border-[rgba(200,180,150,0.4)] bg-white/50 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-[#9c8b6a]/50 transition-all"
-          />
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <span className="font-display italic text-pink text-lg">04</span>
+            <span className="h-px w-12 bg-pink/40" />
+            <span className="text-[11px] uppercase tracking-[0.35em] text-muted">Contact</span>
+          </div>
 
-          <input
-            type="email"
-            name="reply_to"
-            placeholder="Your email"
-            required
-            className="w-full p-3.5 md:p-4 rounded-xl border border-[rgba(200,180,150,0.4)] bg-white/50 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-[#9c8b6a]/50 transition-all"
-          />
+          <h2 className="font-display font-light text-[clamp(2.8rem,9vw,7rem)] leading-[0.95] tracking-tight">
+            Let's work
+            <br />
+            <span className="italic text-pink">together.</span>
+          </h2>
 
-          <textarea
-            name="message"
-            placeholder="Your message"
-            required
-            rows={5}
-            className="w-full p-3.5 md:p-4 rounded-xl border border-[rgba(200,180,150,0.4)] bg-white/50 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-[#9c8b6a]/50 transition-all"
-          />
+          <p className="mt-8 text-muted text-base md:text-lg max-w-md mx-auto leading-relaxed">
+            Have a question, an idea or an opportunity? I'd love to hear from you.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="mt-12 flex flex-col items-center gap-4"
+        >
+          <a
+            href={`mailto:${EMAIL}`}
+            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-pink text-ink font-medium text-base sm:text-lg hover:bg-cream transition-colors break-all"
+          >
+            {EMAIL}
+            <span className="transition-transform group-hover:translate-x-1">→</span>
+          </a>
 
           <button
-            type="submit"
-            className="
-              w-full py-4 rounded-xl
-              bg-[#9c8b6a] text-white font-bold tracking-widest uppercase text-sm
-              hover:bg-[#867558]
-              active:scale-[0.98]
-              shadow-lg shadow-[#9c8b6a]/20
-              transition-all duration-200
-            "
+            onClick={copyEmail}
+            className="text-sm text-muted hover:text-pink transition-colors"
           >
-            Send Message
+            {copied ? "Copied to clipboard ✓" : "or copy email address"}
           </button>
-        </form>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="mt-16 grid sm:grid-cols-3 max-w-2xl mx-auto border-t border-white/10"
+        >
+          {[
+            { label: "Phone", value: PHONE, href: `tel:${PHONE}` },
+            { label: "GitHub", value: "Emilia-vip", href: "https://github.com/Emilia-vip" },
+            { label: "Based in", value: "Stockholm, SE" },
+          ].map(item => (
+            <div key={item.label} className="py-6 sm:border-l first:border-l-0 border-white/10">
+              <p className="text-[11px] uppercase tracking-[0.25em] text-muted mb-2">{item.label}</p>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="hover:text-pink transition-colors"
+                >
+                  {item.value}
+                </a>
+              ) : (
+                <p>{item.value}</p>
+              )}
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
-  )
+  );
 }
 
-export default Contact
+export default Contact;
