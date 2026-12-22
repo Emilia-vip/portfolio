@@ -1,125 +1,116 @@
 import { motion } from "framer-motion";
+import SectionHeading from "./SectionHeading";
 
 const projects = [
   {
-    title: "Calculator",
+    title: "Avora",
     description:
-      "A responsive calculator built with React and TypeScript, designed to handle complex calculations with a clean and intuitive user interface. Styled using Tailwind CSS for a modern look and smooth user experience.",
-    tech: ["React", "TypeScript", "Tailwind"],
-    github: "https://github.com/Emilia-vip/Calculator",
-  },
-  {
-    title: "Massage-webbsite",
-    description:
-      "A full-featured website for a massage business, including an online booking system and detailed information about treatments and services. Built with JavaScript and TypeScript, focusing on usability and clear presentation",
-    tech: ["JavaScript", "TypeScript", "CSS"],
-    github: "https://github.com/Emilia-vip/Massage-webbsite",
+      "A wardrobe app where you add your clothes and an AI picks an outfit based on the items you've added. Built with React Native and TypeScript. Currently under development.",
+    tech: ["React Native", "TypeScript", "CSS"],
+    github: "https://github.com/Emilia-vip/Avora",
+    status: "In progress",
   },
   {
     title: "Dress up game",
     description:
-      "A fun and interactive fashion game where users can style characters with different outfits. Built with React, TypeScript, and Tailwind, with MongoDB integration for storing user data and game content.",
+      "A fun and interactive fashion game where users style characters with different outfits. Built with React, TypeScript and Tailwind, with MongoDB for storing user data and game content.",
     tech: ["React", "TypeScript", "MongoDB"],
     github: "https://github.com/Emilia-vip/Top-modle-Dress-Up",
   },
-   {
-    title: "Portfolio",
+  {
+    title: "Massage website",
     description:
-      "A personal portfolio showcasing my projects and skills in modern web development. Built with a focus on clean design, responsiveness, and user experience, highlighting my work with React, TypeScript, and full-stack technologies",
-    tech: ["React", "TypeScript", "Tailwind"],
-    github: "https://github.com/Emilia-vip/portfolio",
+      "A full-featured website for a massage business, including an online booking system and detailed information about treatments and services. Focused on usability and clear presentation.",
+    tech: ["JavaScript", "TypeScript", "CSS"],
+    github: "https://github.com/Emilia-vip/Massage-webbsite",
   },
   {
-    title: "Avora",
+    title: "Calculator",
     description:
-      "This is a wardrobe app where you can add your clothes and have an AI select an outfit based on the items you've added. It is built using React Native and TypeScript, full-stack technologies. This project is currently under development. ",
-    tech: ["React Native", "TypeScript", "css"],
-    github: "https://github.com/Emilia-vip/Avora",
+      "A responsive calculator built with React and TypeScript, designed to handle complex calculations with a clean and intuitive interface. Styled with Tailwind CSS.",
+    tech: ["React", "TypeScript", "Tailwind"],
+    github: "https://github.com/Emilia-vip/Calculator",
+  },
+  {
+    title: "Portfolio",
+    description:
+      "This site — a personal portfolio showcasing my projects and skills in modern web development, with a focus on clean design, responsiveness and user experience.",
+    tech: ["React", "TypeScript", "Tailwind"],
+    github: "https://github.com/Emilia-vip/portfolio",
   },
 ];
 
 function Projects() {
   return (
-    <section id="projects" className="relative py-20 md:py-28 px-0 bg-[#faf9f6] overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle_at_top_right,rgba(200,180,150,0.25),transparent_70%)]" />
-      </div>
+    <section id="projects" className="relative py-24 md:py-36 bg-ink-2 border-y border-white/5">
+      <div className="max-w-[1100px] mx-auto px-5 sm:px-6">
+        <SectionHeading
+          number="02"
+          label="Selected work"
+          title={
+            <>
+              Projects I've <span className="italic text-pink">built</span> & explored
+            </>
+          }
+          text="A selection of projects from my journey as a developer — from first experiments to full-stack apps."
+        />
 
-      <div className="relative max-w-[1100px] mx-auto px-4 sm:px-6">
-
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="mb-10 md:mb-16"
-        >
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-[#3f3a32] mb-3 md:mb-4 tracking-tight">
-            Projects
-          </h2>
-          <p className="text-[#5f584f] text-sm sm:text-base md:text-lg max-w-[520px] leading-relaxed">
-            A selection of projects I've built and experimented with during my journey as a developer.
-          </p>
-        </motion.div>
-
-       
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-10">
+        <ul className="border-t border-white/10">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.li
               key={project.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.2 }}
-              whileHover={{ y: -10 }}
-              className="group relative"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6 }}
+              className="border-b border-white/10"
             >
-             
-              <div className="relative h-full p-6 sm:p-7 md:p-10 rounded-3xl md:rounded-[2rem] bg-white/70 backdrop-blur-xl border border-[rgba(200,180,150,0.4)] shadow-[0_18px_50px_rgba(120,100,70,0.12)] group-hover:shadow-[0_30px_70px_rgba(120,100,70,0.22)] transition-all duration-500 overflow-hidden">
-                
-                <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-[rgba(200,180,150,0.1)] rounded-full blur-3xl group-hover:bg-[rgba(200,180,150,0.2)] transition-colors duration-500" />
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative grid md:grid-cols-[80px_1fr_1.2fr_48px] gap-4 md:gap-8 py-10 md:py-12 items-start"
+              >
+                {/* Hover background */}
+                <span className="absolute inset-0 -mx-5 sm:-mx-6 rounded-3xl bg-white/[0.03] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                <h3 className="text-xl sm:text-2xl font-bold text-[#3f3a32] mb-3 md:mb-4 tracking-tight">
-                  {project.title}
-                </h3>
-                
-                <p className="text-sm sm:text-base text-[#5f584f] leading-relaxed mb-6 md:mb-8 opacity-90">
-                  {project.description}
-                </p>
+                <span className="relative font-display italic text-pink text-lg">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
-                <ul className="flex flex-wrap gap-2 mb-7 md:mb-10">
-                  {project.tech.map((tech) => (
-                    <li 
-                      key={tech} 
-                      className="text-[11px] uppercase tracking-wider font-semibold px-4 py-1.5 rounded-full bg-[rgba(200,180,150,0.15)] text-[#5f584f] border border-[rgba(200,180,150,0.1)]"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#3f3a32] group/link"
-                >
-                  <span>View on GitHub</span>
-                  <span className="text-lg transition-transform duration-300 group-hover/link:translate-x-1">→</span>
-              
-                  <div className="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#9c8b6a] transition-all duration-300 group-hover/link:w-full" />
-                </a>
-
-                <div className="absolute bottom-0 left-0 w-full h-1 overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <div className="absolute inset-0 w-full bg-[#f1a5a5]">
-                    <div 
-                      className="absolute -left-full top-0 h-full w-32 bg-gradient-to-r from-transparent via-white/80 to-transparent -skew-x-[25deg] animate-[shine_2s_infinite]"
-                    />
-                  </div>
+                <div className="relative">
+                  <h3 className="font-display text-3xl md:text-4xl font-light tracking-tight transition-transform duration-500 group-hover:translate-x-2">
+                    {project.title}
+                  </h3>
+                  {project.status && (
+                    <span className="inline-block mt-3 px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.2em] bg-rose/15 text-rose">
+                      {project.status}
+                    </span>
+                  )}
                 </div>
-              </div>
-            </motion.div>
+
+                <div className="relative">
+                  <p className="text-muted leading-relaxed mb-5">{project.description}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {project.tech.map(tech => (
+                      <li
+                        key={tech}
+                        className="text-[11px] uppercase tracking-[0.15em] px-3 py-1 rounded-full border border-white/10 text-cream/80"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <span className="relative hidden md:flex w-12 h-12 rounded-full border border-white/15 items-center justify-center text-lg transition-all duration-300 group-hover:bg-pink group-hover:text-ink group-hover:border-pink group-hover:-rotate-45">
+                  →
+                </span>
+                <span className="relative md:hidden text-sm text-pink">View on GitHub ↗</span>
+              </a>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
