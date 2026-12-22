@@ -9,65 +9,8 @@ interface TimelineEvent {
   description?: string;
 }
 
-function Timeline() {
-  const events: TimelineEvent[] = [
-    {
-      year: "2016–2018",
-      type: "work",
-      title: "Farsta ridskola",
-    },
-    {
-      year: "2017",
-      type: "education",
-      title: "Ledarskapsutbildning",
-      description: "Svenska Ridsportförbundet",
-    },
-    {
-      year: "2019–2020",
-      type: "work",
-      title: "Caféansvarig i en ishockeyhall",
-    },
-    {
-      year: "2020",
-      type: "work",
-      title: "Sommarjobb på Stockholms stadsmuseum",
-    },
-    {
-      year: "2020–2023",
-      type: "education",
-      title: "Ekonomiprogrammet",
-      description: "Jensen gymnasium",
-    },
-    {
-      year: "2021–2022",
-      type: "work",
-      title: "Hemköp Västerhaninge",
-    },
-    {
-      year: "2022–Nu",
-      type: "work",
-      title: "Hemköp Vega",
-    },
-    {
-      year: "Hösten 2024",
-      type: "education",
-      title: "Programmering 1",
-      description: "Komvux",
-    },
-    {
-      year: "2025–2027",
-      type: "education",
-      title: "Fullstack open source",
-      description: "Chas Academy",
-    },
-    {
-      year: "Nov 2026–Apr 2027",
-      type: "work",
-      title: "Praktik på Hemnet",
-      description: "LIA inom Fullstack open source, Chas Academy",
-    },
-  ];
 const events: TimelineEvent[] = [
+  { year: "2026–April 2027", type: "work", title: "LIA på Hemnet", description: "Praktik i 6 månader via Chas Academy" },
   { year: "2025–2027", type: "education", title: "Fullstack open source", description: "Chas Academy" },
   { year: "Hösten 2024", type: "education", title: "Programmering 1", description: "Komvux" },
   { year: "2022–Nu", type: "work", title: "Hemköp Vega" },
