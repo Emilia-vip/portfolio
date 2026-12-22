@@ -58,6 +58,12 @@ function Timeline() {
       title: "Fullstack open source",
       description: "Chas Academy",
     },
+    {
+      year: "Nov 2026–Apr 2027",
+      type: "work",
+      title: "Praktik på Hemnet",
+      description: "LIA inom Fullstack open source, Chas Academy",
+    },
   ];
 
   const containerVariants = {
